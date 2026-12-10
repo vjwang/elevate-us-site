@@ -1,164 +1,88 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Elevate Us, LLC · Technical education</title>
-<meta name="description" content="Technical education that grows with you. Courses, content operations, community, and events for developer-focused companies. Based in Honolulu, remote or on site.">
-<link rel="icon" href="elevate-growth-mark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<title>Elevate Us, LLC · Instructional design and technical content program management</title>
+<meta name="description" content="Instructional design and program management for technical education Based in Honolulu, remote or on site.">
+<link rel="icon" href="/elevate-growth-mark.svg">
 <style>
-:root{
-  --bg:#f6f9f6; --surface:#ffffff; --ink:#14261c; --muted:#4d6055;
-  --line:#d3ded6; --accent:#2e6b4a; --accent-ink:#ffffff; --tint:#e3efe6;
-  --m1:#1f4d36; --m2:#2e6b4a; --m3:#6fae75;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0f1a14; --surface:#15231b; --ink:#e6f1e9; --muted:#9db3a4;
-    --line:#28392f; --accent:#6fae75; --accent-ink:#0f1a14; --tint:#18301f;
-    --m1:#3e8a5c; --m2:#5ba877; --m3:#8fd0a0;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0f1a14; --surface:#15231b; --ink:#e6f1e9; --muted:#9db3a4;
-  --line:#28392f; --accent:#6fae75; --accent-ink:#0f1a14; --tint:#18301f;
-  --m1:#3e8a5c; --m2:#5ba877; --m3:#8fd0a0;
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+:root{--bg:#fbfaf7;--card:#fff;--ink:#17242b;--soft:#52636b;--line:#dfe3e0;--accent:#0d6b63}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font-family:Lato,"Helvetica Neue",Arial,sans-serif;
-  font-size:1.0625rem;line-height:1.65;
-}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
-.wrap{max-width:960px;margin:0 auto;padding:0 1.5rem}
-header{padding:1rem 0;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
-.brand{display:flex;align-items:center;gap:.6rem;font-weight:900;font-size:1.5rem;letter-spacing:-.02em;text-decoration:none}
-.logo .s1{stroke:var(--m1)} .logo .f1{fill:var(--m1)} .logo .f2{fill:var(--m2)} .logo .f3{fill:var(--m3)}
-nav a{margin-left:1.5rem;text-decoration:none;color:var(--muted);font-size:.975rem}
-nav a:hover{color:var(--ink)}
-.hero{padding:5.5rem 0 4.5rem}
-h1{
-  font-size:clamp(2.5rem,6.5vw,4.5rem);line-height:1.04;letter-spacing:-.035em;
-  margin:0 0 1.5rem;font-weight:900;max-width:15ch;
-}
-.lede{font-size:1.25rem;color:var(--muted);max-width:50ch;margin:0 0 2.25rem}
-.btn{
-  display:inline-block;background:var(--accent);color:var(--accent-ink);
-  padding:.9rem 1.6rem;border-radius:6px;font-weight:700;text-decoration:none;
-}
-.btn:hover{filter:brightness(1.1)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:.75rem}
-h2{font-size:1.9rem;letter-spacing:-.02em;margin:0 0 2rem;line-height:1.15;font-weight:900}
-section{padding:4rem 0}
-.services{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.row{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1rem 3rem;
-  padding:1.75rem 0;border-top:1px solid var(--line);
-}
-.row:first-of-type{border-top:0;padding-top:0}
-.row h3{margin:0;font-size:1.55rem;letter-spacing:-.02em;line-height:1.2;font-weight:700}
-.row p{margin:0;color:var(--muted);max-width:56ch}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1rem 3rem}
-.about h2{margin:0}
-.about p{margin:0 0 1rem;max-width:60ch}
-.audience{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.6rem}
-.audience li{background:var(--tint);padding:.35rem .9rem;border-radius:999px;font-size:.95rem}
-.contact{background:var(--tint)}
-.contact .box{max-width:620px}
-.contact p{color:var(--muted);margin:0 0 1.75rem}
-footer{padding:2rem 0;color:var(--muted);font-size:.9rem}
-@media (max-width:700px){
-  .row,.about{grid-template-columns:1fr}
-  nav a{margin-left:1rem}
-  .hero{padding:3.5rem 0 3rem}
-  .btn.ghost{margin:.75rem 0 0}
-}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:18px;padding-bottom:18px}
+a{color:var(--accent)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+nav a{color:var(--ink);text-decoration:none;font-size:15px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.hero{border:0;padding:64px 0 72px}
+h1{font-size:clamp(2.1rem,6vw,3.5rem);line-height:1.1;margin:0 0 20px;max-width:17ch;letter-spacing:-.02em}
+h2{font-size:1.8rem;margin:0 0 24px}
+h3{margin:0 0 8px;font-size:1.15rem}
+.lead{font-size:1.2rem;color:var(--soft);max-width:60ch}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;border:2px solid var(--accent);text-decoration:none;font-weight:600;margin:8px 10px 0 0}
+.primary{background:var(--accent);color:#fff}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.four{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+ul{padding-left:20px;margin:0}
+ol{list-style:none;padding:0;margin:0;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:0 0 24px 52px}
+ol li:before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+ol p{margin:0}
+small,.note{color:var(--soft)}
+mark{background:#ffe9a8;padding:0 4px;border-radius:3px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft);font-size:15px}
 </style>
 </head>
-<body>
-<header>
-  <div class="wrap">
-    <a class="brand" href="#top">
-      <img class="logo" src="elevate-growth-mark.svg" alt="" width="40" height="40">
-      Elevate Us, LLC
-    </a>
-    <nav aria-label="Main">
-      <a href="#work">Services</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top"><img src="/elevate-growth-mark.svg" alt="" width="32" height="32" onerror="this.remove()">Elevate Us, LLC</a>
+<nav><a href="#services">Services</a><a href="#process">Process</a><a href="#work">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main class="wrap">
 
-<main id="top">
-  <div class="wrap hero">
-    <h1>Technical education that grows with you.</h1>
-    <p class="lede">I build courses, content operations, communities, and events for companies that teach technical subjects.</p>
-    <a class="btn" href="mailto:hello@elevate-us.net?subject=Quote%20request">Request a quote</a>
-    <a class="btn ghost" href="#work">See what I do</a>
-  </div>
+<section class="hero">
+<h1>Instructional design and program management for technical courses.</h1>
+<p class="lead">I'm <mark>Vanessa Wang</mark>, an instructional designer and program manager. I plan, build, publish, and promote technical content, so your team can focus on higher-level work.</p>
+<p class="note">MA, Instructional Design and Technology · Co-author of <em><mark>The Definitive Guide to HTML5 WebSocket</mark></em></p>
+<a class="btn primary" href="mailto:hello@elevate-us.net?subject=Quote%20request">Email me</a>
+<a class="btn" href="#work">Experience</a>
+</section>
 
-  <section class="services" id="work">
-    <div class="wrap">
-      <h2>What I do</h2>
-      <div class="row">
-        <h3>Course building and developer enablement</h3>
-        <p>Planning, launching, and measuring curriculum, lessons, labs, and assessments for technical topics. Programs to help your developer communities learn your products.</p>
-      </div>
-      <div class="row">
-        <h3>Content operations</h3>
-        <p>Creating editorial workflows, documentation, and publishing systems so your tutorials, docs, and video channels stay accurate and fresh.</p>
-      </div>
-      <div class="row">
-        <h3>Community management</h3>
-        <p>Building communities where users connect, share knowledge, and help each other succeed.</p>
-      </div>
-      <div class="row">
-        <h3>Event production</h3>
-        <p>Planning and producing developer events, videos, workshops, meetups, and conferences, in person or online.</p>
-      </div>
-    </div>
-  </section>
+<section id="services">
+<h2>What I do</h2>
+<div class="grid"><article><h3>Fractional program management</h3><p>Part-time management of a course or content program.</p><ul><li>Learning and content strategy</li><li>Roadmap, milestones, and launch plan</li><li>Coordination with subject matter experts, writers, and vendors</li><li>Content operations</li></ul></article><article><h3>Course and content audits</h3><p>A review of existing material, with a list of fixes.</p><ul><li>Gaps against what learners need to do</li><li>Accuracy and freshness</li><li>Structure, sequencing, and assessments</li><li>Fixes ranked by priority</li></ul></article><article><h3>Course build to launch</h3><p>Design through publication.</p><ul><li>Instructional design and writing</li><li>Hands-on labs and assessments</li><li>Publishing to your platform</li><li>Launch and promotion plan</li></ul></article></div>
+<p class="note">Also available: documentation and content operations, community management, and developer events.</p>
+</section>
 
-  <section id="about">
-    <div class="wrap about">
-      <h2>About</h2>
-      <div>
-        <p>I’m a technical educator based in Honolulu, working remotely or on site with startups and developer-focused companies that need courses, content, community, and events. I’ve built these programs from scratch at a startup, scaled a developer events program into a global one at a large enterprise, and led developer enablement as a director.</p>
-        <p>Who I work with:</p>
-        <ul class="audience">
-          <li>Startups</li>
-          <li>Developer-focused companies</li>
-          <li>Product and technical enablement teams</li>
-          <li>Educators and communities</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+<section id="process">
+<h2>How a course build runs</h2>
+<ol><li><h3>Scope</h3><p>Audience, goals, and success metrics</p><small>Output: Project brief</small></li><li><h3>Design</h3><p>Objectives, course outline, and assessments, agreed before lessons are written.</p><small>Output: Course blueprint</small></li><li><h3>Develop</h3><p>Lessons and labs drafted in rounds, with expert review.</p><small>Output: Draft modules</small></li><li><h3>Pilot</h3><p>A small group takes the course. I fix the problems they hit.</p><small>Output: Revision list</small></li><li><h3>Launch and measure</h3><p>Publish, promote, track results against the goals, and plan updates.</p><small>Output: Results summary</small></li></ol>
+<p class="note">Tools: GitHub and web development. I can learn your CMS or LMS. For video, I work with production agencies.</p>
+</section>
 
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <div class="box">
-        <h2>Tell me about your project</h2>
-        <p>Share what you’re building, who it’s for, and your timeline. I’ll reply with questions and a quote.</p>
-        <a class="btn" href="mailto:hello@elevate-us.net?subject=Quote%20request">Email hello@elevate-us.net</a>
-      </div>
-    </div>
-  </section>
+<section id="work">
+<h2>Experience</h2>
+<p class="note">Roles I held as an employee.</p>
+<div class="grid four"><article><h3>Google</h3><p>Managed learning strategy for the core developer team, supporting Android and Chrome.</p></article><article><h3>Confluent</h3><p>Managed the training team and the content operations behind it. I contributed to <a href="https://www.confluent.io/training/">Confluent Training</a>.</p></article><article><h3>Tenefit</h3><p>Wrote technical courses, documentation. Built the website, managed the developer community and conferences.</p></article><article><h3>Oracle</h3><p>Wrote technical documentation, case studies, and built a technical content portal.</p></article></div>
+</section>
+
+<section id="about">
+<h2>About me</h2>
+<p>I'm a technical educator based in Honolulu. I've built courses, content, community, and event programs from scratch at a startup, scaled a developer events program into a global one at a large enterprise, and led developer enablement as a director. I have a Master's degree in Instructional Design and Technology from San Francisco State University.</p>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p class="lead">Send the topic, audience and timeline. I'll reply with questions and a quote.</p>
+<a class="btn primary" href="mailto:hello@elevate-us.net?subject=Quote%20request">Email hello@elevate-us.net</a>
+</section>
+
 </main>
-
-<footer>
-  <div class="wrap">© 2026 Elevate Us, LLC | Honolulu, Hawai'i | Remote or on site.</div>
-</footer>
+<footer><div class="wrap">© 2026 Elevate Us, LLC · Honolulu, Hawai'i · Remote or on site</div></footer>
 </body>
 </html>
