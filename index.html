@@ -7,36 +7,74 @@
 <meta name="description" content="Instructional design, content operations, developer community, and events for companies that teach technical subjects. Based in Honolulu, remote or on site.">
 <link rel="icon" href="/elevate-growth-mark.svg">
 <style>
-:root{--bg:#fbfaf7;--card:#fff;--ink:#17242b;--soft:#52636b;--line:#dfe3e0;--accent:#0d6b63}
+:root{
+  --bg:#fbfaf7;--card:#fff;--ink:#17242b;--soft:#52636b;--line:#dfe3e0;
+  --accent:#0d6b63;--on-accent:#fff;--tint:#eaf3f1;--glow:rgba(13,107,99,.13);
+  --shadow:0 1px 2px rgba(23,36,43,.05),0 10px 28px -14px rgba(23,36,43,.16);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e181c;--card:#152329;--ink:#e8f0f2;--soft:#9db1b8;--line:#263c43;
+    --accent:#52c7b8;--on-accent:#0b1a1d;--tint:#16302f;--glow:rgba(82,199,184,.14);--shadow:none}
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;
+  background-image:radial-gradient(60rem 28rem at 85% -4rem,var(--glow),transparent 70%);background-repeat:no-repeat}
 .wrap{max-width:1040px;margin:auto;padding:0 20px}
-header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:18px;padding-bottom:18px}
 a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;padding-top:14px;padding-bottom:14px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
-nav{display:flex;flex-wrap:wrap;gap:4px 16px}
-nav a{color:var(--ink);text-decoration:none;font-size:15px}
-section{padding:56px 0;border-top:1px solid var(--line)}
-.hero{border:0;padding:64px 0 72px}
-h1{font-size:clamp(2.1rem,6vw,3.5rem);line-height:1.1;margin:0 0 20px;max-width:20ch;letter-spacing:-.02em}
-h2{font-size:1.8rem;margin:0 0 24px}
-h3{margin:0 0 8px;font-size:1.15rem}
-.lead{font-size:1.2rem;color:var(--soft);max-width:60ch}
-.btn{display:inline-block;padding:12px 22px;border-radius:8px;border:2px solid var(--accent);text-decoration:none;font-weight:600;margin:8px 10px 0 0}
-.primary{background:var(--accent);color:#fff}
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
-.two{grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr))}
-.four{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
-ul{padding-left:20px;margin:0}
-ol{list-style:none;padding:0;margin:0;counter-reset:s}
-ol li{counter-increment:s;position:relative;padding:0 0 24px 52px}
-ol li:before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
-ol p{margin:0}
-small,.note{color:var(--soft)}
-mark{background:#ffe9a8;padding:0 4px;border-radius:3px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{color:var(--soft);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--accent)}
+
+section{padding:64px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
+.hero{border:0;padding:72px 0 80px}
+.eyebrow{font:600 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.08;margin:0 0 22px;max-width:21ch;letter-spacing:-.025em}
+h1 span{color:var(--accent)}
+h2{font-size:1.9rem;line-height:1.2;margin:0 0 28px;letter-spacing:-.015em}
+h2+.note{margin:-16px 0 24px}
+h3{margin:0 0 8px;font-size:1.1rem}
+.lead{font-size:1.2rem;color:var(--soft);max-width:60ch;margin:0 0 20px}
+.btns{margin-top:22px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;border:2px solid var(--accent);text-decoration:none;font-weight:600;margin:8px 10px 0 0;color:var(--accent);transition:background .15s,color .15s}
+.btn:hover{background:var(--tint)}
+.primary{background:var(--accent);color:var(--on-accent)}
+.primary:hover{background:var(--accent);filter:brightness(1.1)}
+
+.grid{display:grid;gap:20px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:var(--shadow);transition:border-color .15s}
+article:hover{border-color:var(--accent)}
+article p{margin:0 0 12px;color:var(--soft)}
+.list{list-style:none;padding:0;margin:0}
+.list li{position:relative;padding-left:18px;margin:7px 0}
+.list li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:2px;background:var(--accent)}
+
+.steps{list-style:none;counter-reset:s;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));padding:0;margin:0}
+.steps li{counter-increment:s;border-top:2px solid var(--accent);padding-top:14px}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:600 .8rem var(--mono);color:var(--accent);margin-bottom:6px}
+.steps p{margin:0 0 10px;font-size:.95rem;color:var(--soft)}
+.out{display:inline-block;font:.75rem var(--mono);background:var(--tint);border-radius:6px;padding:3px 8px}
+.note{color:var(--soft)}
+.steps+.note{margin-top:32px}
+
+.about{display:grid;gap:28px;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
+.about p{margin:0 0 14px}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+.edu p{margin:0}
+
+.contact{background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:36px}
+.contact h2{margin-bottom:8px}
+
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft);font-size:15px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body id="top">
@@ -47,45 +85,45 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft);font-si
 <main class="wrap">
 
 <section class="hero">
-<h1>Instructional design, content, and community for technical education.</h1>
+<p class="eyebrow">Honolulu · Remote or on site</p>
+<h1>Instructional design, content, and community for <span>technical education.</span></h1>
 <p class="lead">I'm Vanessa Wang, an instructional designer and program manager. I plan, build, and run the programs that teach people your product, so your team can focus on strategy.</p>
+<div class="btns">
 <a class="btn primary" href="mailto:hello@elevate-us.net?subject=Quote%20request">Email me</a>
 <a class="btn" href="#work">Experience</a>
+</div>
 </section>
 
 <section id="services">
+<p class="eyebrow">01 · Services</p>
 <h2>What I do</h2>
-<div class="grid two"><article><h3>Instructional design</h3><p>Build courses from scratch through launch, or audit the ones you have.</p><ul><li>Needs analysis, objectives and course maps</li><li>Lessons, hands-on labs and assessments</li><li>Audits with fixes ranked by priority</li></ul></article><article><h3>Program management and planning</h3><p>Ongoing management of a course, content or community program, working alongside your team.</p><ul><li>Roadmaps, trackers and planning workshops</li><li>Coordination with experts, writers and vendors</li><li>Metrics to show progress</li></ul></article><article><h3>Content strategy and operations</h3><p>Keep documentation and tutorials accurate.</p><ul><li>Content strategy and roadmap</li><li>Editorial workflow and review process</li><li>Templates your team can run without me</li></ul></article><article><h3>Developer community and events</h3><p>Bring your users together.</p><ul><li>Workshops, meetups and conferences</li><li>Community programs</li><li>Video production, managed with agencies</li></ul></article></div>
+<div class="grid two">
+<article><h3>Instructional design</h3><p>Build courses from scratch through launch, or audit the ones you have.</p><ul class="list"><li>Needs analysis, objectives and course maps</li><li>Lessons, hands-on labs and assessments</li><li>Audits with fixes ranked by priority</li></ul></article>
+<article><h3>Program management and planning</h3><p>Ongoing management of a course, content or community program, working alongside your team.</p><ul class="list"><li>Roadmaps, trackers and planning workshops</li><li>Coordination with experts, writers and vendors</li><li>Metrics to show progress</li></ul></article>
+<article><h3>Content strategy and operations</h3><p>Keep documentation and tutorials accurate.</p><ul class="list"><li>Content strategy and roadmap</li><li>Editorial workflow and review process</li><li>Templates your team can run without me</li></ul></article>
+<article><h3>Developer community and events</h3><p>Bring your users together.</p><ul class="list"><li>Workshops, meetups and conferences</li><li>Community programs</li><li>Video production, managed with agencies</li></ul></article>
+</div>
 </section>
 
 <section id="process">
+<p class="eyebrow">02 · Process</p>
 <h2>How a course build runs</h2>
-<ol><li><h3>Scope</h3><p>Audience, goals and success measures.</p><small>Output: Project brief</small></li><li><h3>Design</h3><p>Objectives, course map and assessments, agreed before lessons are written.</p><small>Output: Course outline</small></li><li><h3>Develop</h3><p>Lessons and labs drafted in rounds, with expert review.</p><small>Output: Draft modules</small></li><li><h3>Pilot</h3><p>Test with a few learners and revise based on their feedback.</p><small>Output: Revision list</small></li><li><h3>Launch and measure</h3><p>Publish, promote, track results against the goals, and plan updates.</p><small>Output: Results summary</small></li></ol>
+<ol class="steps">
+<li><h3>Scope</h3><p>Audience, goals and success measures.</p><span class="out">Project brief</span></li>
+<li><h3>Design</h3><p>Objectives, course map and assessments, agreed before lessons are written.</p><span class="out">Course outline</span></li>
+<li><h3>Develop</h3><p>Lessons and labs drafted in rounds, with expert review.</p><span class="out">Draft modules</span></li>
+<li><h3>Pilot</h3><p>Test with a few learners and revise based on their feedback.</p><span class="out">Revision list</span></li>
+<li><h3>Launch and measure</h3><p>Publish, promote, track results against the goals, and plan updates.</p><span class="out">Results summary</span></li>
+</ol>
 <p class="note">Tools: GitHub and web development. I can learn your CMS or LMS. For video, I work with production agencies.</p>
 </section>
 
 <section id="work">
+<p class="eyebrow">03 · Experience</p>
 <h2>Experience</h2>
 <p class="note">Past roles and client work.</p>
-<div class="grid four"><article><h3>Google</h3><p>Managed learning strategy for the core developer team, supporting Android and Chrome. Created an internal course. Built and executed Google’s dev summit program, including Android Dev Summit and Chrome Dev Summit.</p></article><article><h3>Confluent</h3><p>Managed the training team and the content operations behind it. I contributed to <a href="https://www.confluent.io/training/">Confluent Training</a>, which has changed a lot since my time there.</p></article><article><h3>Nonprofit client</h3><p>Organized the annual planning process around grant requirements. Built a shared planning spreadsheet and one-pagers for programs. Prepared the planning retreat, with slides, prework, and coaching for the program lead.</p></article><article><h3>Earlier roles</h3><p>Wrote technical courses and documentation for Oracle, Tenefit, and other enterprise tech companies.</p></article></div>
-</section>
-
-<section id="about">
-<h2>About Me</h2>
-<p>I'm a technical educator based in Honolulu. I've built courses, content, community, and event programs from scratch at a startup, scaled Google’s developer events program into a global one, and led developer enablement as a director.</p>
-<p>I work with developer-focused companies, startups, product and enablement teams, and organizations that run education or community programs.</p>
-<p>I co-authored <i><href="https://a.co/d/0btuh2r0">The Definitive Guide to HTML5 WebSocket</href></i>.</p>
-<h3>Education</h3>
-<p>MA, Instructional Design and Technology<br>San Francisco State University</p>
-</section>
-
-<section id="contact">
-<h2>Contact</h2>
-<a class="btn primary" href="mailto:hello@elevate-us.net?subject=Quote%20request">Email hello@elevate-us.net</a>
-<a class="btn" href="https://www.linkedin.com/in/vanessajwang/">LinkedIn</a>
-</section>
-
-</main>
-<footer><div class="wrap">© 2026 Elevate Us, LLC · Honolulu, Hawai'i · Remote or on site</div></footer>
-</body>
-</html>
+<div class="grid two">
+<article><h3>Google</h3><ul class="list"><li>Managed learning strategy for the core developer team, supporting Android and Chrome</li><li>Created an internal course</li><li>Built and executed Google’s dev summit program, including Android Dev Summit and Chrome Dev Summit</li></ul></article>
+<article><h3>Confluent</h3><ul class="list"><li>Managed the training team and the content operations behind it</li><li>Contributed to <a href="https://www.confluent.io/training/">Confluent Training</a>, which has changed a lot since my time there</li></ul></article>
+<article><h3>Nonprofit client</h3><ul class="list"><li>Organized the annual planning process around grant requirements</li><li>Built a shared planning spreadsheet and one-pagers for programs</li><li>Prepared the planning retreat, with slides, prework, and coaching for the program lead</li></ul></article>
+<article>
